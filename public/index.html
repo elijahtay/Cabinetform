@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone BM IC Training Manual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* YOUTHFUL & WARM AESTHETIC */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fcebd7; /* Warm Peach/Beige */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 40px 0;
+            font-family: 'Poppins', sans-serif;
+            color: #4A4A4A; /* Soft Dark Grey */
+        }
+
+        .slide {
+            background-color: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 138, 101, 0.15);
+            display: flex;
+            flex-direction: column;
+            height: 720px;
+            width: 1280px;
+            padding: 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Blob */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: #FFD54F; /* Sunny Yellow */
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .slide::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -50px;
+            width: 400px;
+            height: 400px;
+            background: #FF8A65; /* Warm Coral */
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .content-z {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Typography */
+        h1 {
+            color: #FF7043; /* Bright Coral */
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        h2.slide-title {
+            color: #FF7043;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3 {
+            color: #4DB6AC; /* Soft Teal */
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .citation {
+            font-size: 14px;
+            color: #9E9E9E;
+            font-weight: 400;
+            margin-left: 5px;
+        }
+
+        /* Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            height: 100%;
+        }
+
+        /* Cards */
+        .card {
+            background: #FFF9F5;
+            border-radius: 20px;
+            padding: 30px;
+            border-top: 6px solid #4DB6AC;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: transform 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card.coral-accent { border-top-color: #FF7043; }
+        .card.yellow-accent { border-top-color: #FFCA28; }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .coral-text { color: #FF7043; }
+        .teal-text { color: #4DB6AC; }
+        .yellow-text { color: #FBC02D; }
+
+        /* Lists */
+        ul.custom-list {
+            list-style: none;
+        }
+        ul.custom-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 20px;
+        }
+        ul.custom-list li::before {
+            content: '\f004'; /* Heart icon */
+            font-family: 'FontAwesome';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #FFCA28;
+        }
+
+        /* Timeline/Steps */
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .step {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+            border-left: 5px solid #FF7043;
+        }
+        .step-time {
+            font-weight: 700;
+            color: #FF7043;
+            min-width: 100px;
+            font-size: 22px;
+        }
+
+        /* Centered Cover Slide */
+        .cover-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #FFF9F5 0%, #FFE0B2 100%);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="slide cover-slide">
+    <div class="content-z">
+        <div style="font-size: 60px; color: #FF7043; margin-bottom: 20px;"><i class="fa-solid fa-house-chimney-heart"></i></div>
+        <h1>ZONE BM IC<br>TRAINING MANUAL <span class="citation">[cite: 85]</span></h1>
+        <p style="font-size: 24px; color: #4DB6AC; font-weight: 600; margin-top: 10px;">Equipping leaders with the heart, knowledge, and operational steps <span class="citation">[cite: 87]</span></p>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-solid fa-users"></i> The 3-Person Rotation Model</h2>
+        <p style="font-size: 22px; margin-bottom: 30px;">Zone BM is now rostered with three people per session to build competency in all areas and create a sustainable handover pipeline <span class="citation">[cite: 101]</span>.</p>
+        
+        <div class="grid-3">
+            <div class="card coral-accent">
+                <i class="fa-solid fa-clipboard-user card-icon coral-text"></i>
+                <h3>Admin IC</h3>
+                <p>Check in with the zone and confirm attendance <span class="citation">[cite: 103]</span>.</p>
+                <p>Identify veteran vs. newer member ratio <span class="citation">[cite: 103]</span>.</p>
+                <p>Brief the Sharing IC on the zone profile <span class="citation">[cite: 103]</span>.</p>
+            </div>
+            <div class="card yellow-accent">
+                <i class="fa-solid fa-microphone-lines card-icon yellow-text"></i>
+                <h3 style="color: #FBC02D;">Sharing IC</h3>
+                <p>Prepare and deliver the culture/DNA sharing <span class="citation">[cite: 103]</span>.</p>
+                <p>Tailor stories to the zone’s profile <span class="citation">[cite: 103]</span>.</p>
+                <p>Connect to the pastoral leader’s sharing <span class="citation">[cite: 103]</span>.</p>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-toolbox card-icon teal-text"></i>
+                <h3>Operations IC</h3>
+                <p>Check equipment with Sunday FM lead <span class="citation">[cite: 103]</span>.</p>
+                <p>Arrive early to prep all equipment and walk through all areas <span class="citation">[cite: 103]</span>.</p>
+                <p>Post-session inspection and sign-off <span class="citation">[cite: 103]</span>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-solid fa-heart"></i> Why Zone BM?</h2>
+        <div class="grid-2" style="align-items: center;">
+            <div>
+                <ul class="custom-list">
+                    <li>“Heart of God Church (HOGC) is our Home” — we take ownership of our own home <span class="citation">[cite: 106]</span>.</li>
+                    <li>While external cleaners may do a better job, we play our part in preparing our place for guests, both locally and globally <span class="citation">[cite: 106]</span>.</li>
+                    <li>Creating core memories together — having fun in the House of God <span class="citation">[cite: 107]</span>.</li>
+                    <li>Ministry is not just the work, but the people we do it with <span class="citation">[cite: 108]</span>.</li>
+                    <li>Giving newer members a chance to contribute and say HOGC belongs to them too <span class="citation">[cite: 109]</span>.</li>
+                </ul>
+            </div>
+            <div class="card coral-accent" style="text-align: center; padding: 50px;">
+                <i class="fa-solid fa-fire card-icon coral-text" style="font-size: 60px;"></i>
+                <h3 style="color: #FF7043; font-size: 30px;">Heart of the IC</h3>
+                <p style="font-size: 22px;">Lead and direct the zone to serve the people who turn up — not just focus on completing tasks <span class="citation">[cite: 110]</span>.</p>
+                <p style="font-size: 22px; margin-top: 15px;">Connect people to the season and honour those who make time to come <span class="citation">[cite: 110]</span>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-solid fa-comment-dots"></i> How to Give a Good Sharing</h2>
+        <p style="font-size: 24px; font-weight: 600; color: #4DB6AC; margin-bottom: 20px;">Shift from listing technical instructions to weaving them into stories that convey church culture and DNA <span class="citation">[cite: 112]</span>.</p>
+        
+        <div class="grid-2">
+            <div class="card yellow-accent">
+                <h3>Key Principles</h3>
+                <ul style="margin-left: 20px;">
+                    <li>Lead with a story, not instructions <span class="citation">[cite: 113]</span>.</li>
+                    <li>Connect first. Tie your sharing to whatever the pastoral leader just shared <span class="citation">[cite: 113]</span>.</li>
+                    <li>Be confident and bold. Smile. Own the room <span class="citation">[cite: 113]</span>.</li>
+                    <li>Keep it punchy. Short, clear, memorable <span class="citation">[cite: 113]</span>.</li>
+                </ul>
+            </div>
+            <div class="card coral-accent">
+                <h3 style="color: #FF7043;">Weaving It In</h3>
+                <p>Non-negotiables still need to be covered — gender policies and nursing area wet washing restrictions <span class="citation">[cite: 113]</span>.</p>
+                <p>Weave these into stories, not dry rules <span class="citation">[cite: 113]</span>.</p>
+                <p style="margin-top: 20px;"><strong>Close well:</strong> End with a ‘turn to your neighbour’ or open for questions <span class="citation">[cite: 113]</span>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-solid fa-stopwatch"></i> Sharing Skeleton (2.5–3 mins) <span class="citation">[cite: 114]</span></h2>
+        
+        <div class="step-container">
+            <div class="step">
+                <div class="step-time">~30 sec</div>
+                <div>
+                    <h3 style="margin:0; color:#4A4A4A;">1. Connect</h3>
+                    <p style="margin:0;">Pick up on what the pastoral leader just shared. One sentence is enough <span class="citation">[cite: 115]</span>.</p>
+                </div>
+            </div>
+            <div class="step" style="border-left-color: #FFCA28;">
+                <div class="step-time" style="color: #FBC02D;">~1 min</div>
+                <div>
+                    <h3 style="margin:0; color:#4A4A4A;">2. Story</h3>
+                    <p style="margin:0;">Lead with a story. Set it up in 2–3 sentences, land the moment, move on <span class="citation">[cite: 115]</span>.</p>
+                </div>
+            </div>
+            <div class="step" style="border-left-color: #4DB6AC;">
+                <div class="step-time" style="color: #4DB6AC;">~1 min</div>
+                <div>
+                    <h3 style="margin:0; color:#4A4A4A;">3. Point</h3>
+                    <p style="margin:0;">One clear sentence bridging the story to the season or principle you want to land <span class="citation">[cite: 115]</span>.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-time">~15 sec</div>
+                <div>
+                    <h3 style="margin:0; color:#4A4A4A;">4. Close</h3>
+                    <p style="margin:0;">End with energy — a ‘turn to your neighbour’ or a direct question. Then move into the briefing <span class="citation">[cite: 115]</span>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-solid fa-book-open"></i> Stories to Share</h2>
+        <p style="font-size: 22px;">Use these stories to convey heritage, culture, and the DNA of HOGC <span class="citation">[cite: 118]</span>.</p>
+        
+        <div class="grid-2">
+            <div class="card">
+                <h3>For Newer Members</h3>
+                <p>Lead with heritage stories <span class="citation">[cite: 119]</span>:</p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>SP How and SP Lia cleaning toilets:</strong> Excellence even in an industrial building <span class="citation">[cite: 120]</span>.</li>
+                    <li><strong>Henderson:</strong> The church coming together to clean; community and belonging <span class="citation">[cite: 120]</span>.</li>
+                    <li><strong>Toilet sizes across locations:</strong> Deliberate design to care for people <span class="citation">[cite: 120]</span>.</li>
+                </ul>
+            </div>
+            <div class="card coral-accent">
+                <h3 style="color: #FF7043;">For Veteran Zones</h3>
+                <p>Share newer initiatives and wow stories <span class="citation">[cite: 119]</span>:</p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Bin size:</strong> Customised to fit a pizza box for thoughtful, user-centric design <span class="citation">[cite: 120]</span>.</li>
+                    <li><strong>New initiatives:</strong> Bin Bot, Spill Kit, Trash Trolley showing FM innovation <span class="citation">[cite: 120]</span>.</li>
+                    <li><strong>Norris in Taiwan:</strong> Our culture has a global impact <span class="citation">[cite: 120]</span>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-regular fa-calendar-check"></i> Phase 1: T-1 Week <span class="citation">[cite: 123]</span></h2>
+        
+        <div class="grid-3">
+            <div class="card coral-accent">
+                <h3 style="color: #FF7043;">Admin IC</h3>
+                <ul style="margin-left: 20px; font-size: 18px;">
+                    <li>Refer to the ZLZM list to identify who is rostered <span class="citation">[cite: 125]</span>.</li>
+                    <li>Send the standardised check-in message <span class="citation">[cite: 126]</span>.</li>
+                    <li>Confirm attendance and profile the group <span class="citation">[cite: 127]</span>.</li>
+                    <li>Brief the Sharing IC on the zone profile <span class="citation">[cite: 128]</span>.</li>
+                </ul>
+            </div>
+            <div class="card yellow-accent">
+                <h3 style="color: #FBC02D;">Sharing IC</h3>
+                <ul style="margin-left: 20px; font-size: 18px;">
+                    <li>Prepare your sharing skeleton <span class="citation">[cite: 130]</span>.</li>
+                    <li>Select heritage stories for newer members, or new initiatives for veterans <span class="citation">[cite: 131, 132]</span>.</li>
+                    <li>Run through your sharing with Kyra on the weekend before <span class="citation">[cite: 133]</span>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Operations IC</h3>
+                <ul style="margin-left: 20px; font-size: 18px;">
+                    <li>Check with Sunday FM lead to verify stock levels <span class="citation">[cite: 135]</span>.</li>
+                    <li>Confirm availability of mops, brooms, TBC, cloths <span class="citation">[cite: 136]</span>.</li>
+                    <li>Flag shortages immediately <span class="citation">[cite: 137]</span>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-solid fa-person-running"></i> Phase 2: Day-of Preparation <span class="citation">[cite: 139]</span></h2>
+        
+        <div class="grid-2">
+            <div class="card">
+                <h3>Operations IC</h3>
+                <ul class="custom-list">
+                    <li>Arrive early to prep all equipment before the zone arrives <span class="citation">[cite: 141]</span>.</li>
+                    <li>Walk through all areas to confirm readiness <span class="citation">[cite: 142]</span>.</li>
+                    <li>Confirm both a male and female IC are present <span class="citation">[cite: 143]</span>.</li>
+                </ul>
+            </div>
+            <div class="card yellow-accent">
+                <h3 style="color: #FBC02D;">Admin IC / Sharing IC</h3>
+                <ul class="custom-list">
+                    <li>Confirm final attendance and update on any last-minute changes <span class="citation">[cite: 145]</span>.</li>
+                    <li>For groups of 11+, pre-assign area leads before dismissing the zone — avoids bottleneck at the equipment store <span class="citation">[cite: 146]</span>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-solid fa-clipboard-list"></i> Phase 3: Briefing & Execution <span class="citation">[cite: 147]</span></h2>
+        <p style="font-size: 22px; color: #FF7043; font-weight: 600;">Non-Negotiable Briefing Pointers <span class="citation">[cite: 153]</span>:</p>
+        
+        <div class="grid-2" style="gap: 20px; margin-top: 10px;">
+            <div class="card" style="padding: 20px;">
+                <p><strong><i class="fa-solid fa-map-pin teal-text"></i> Locations:</strong> Café Male (last shower cubicle), Café Female (first shower cubicle), Atrium Store <span class="citation">[cite: 154]</span>.</p>
+            </div>
+            <div class="card" style="padding: 20px;">
+                <p><strong><i class="fa-solid fa-palette teal-text"></i> Colours:</strong> Blue = general, Red = toilets. Zone BM does NOT include mirrors/glass <span class="citation">[cite: 154]</span>.</p>
+            </div>
+            <div class="card" style="padding: 20px;">
+                <p><strong><i class="fa-solid fa-bottle-droplet teal-text"></i> Harpic TBC:</strong> pH 2.5 — It is corrosive. Wear gloves on both hands. Store in Red Pail <span class="citation">[cite: 154]</span>.</p>
+            </div>
+            <div class="card coral-accent" style="padding: 20px;">
+                <p><strong><i class="fa-solid fa-plug coral-text"></i> Nursing Area:</strong> Power outlets are at floor level. NO wet washing. Non-negotiable <span class="citation">[cite: 154]</span>.</p>
+            </div>
+            <div class="card coral-accent" style="padding: 20px; grid-column: span 2;">
+                <p><strong><i class="fa-solid fa-person-half-dress coral-text"></i> Gender Policy:</strong> No cross-gender in toilets to protect church members <span class="citation">[cite: 154]</span>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="content-z">
+        <h2 class="slide-title"><i class="fa-solid fa-handshake-angle"></i> Phase 4: Debrief & Handover <span class="citation">[cite: 155]</span></h2>
+        
+        <div class="grid-2">
+            <div class="card">
+                <h3>Facility Inspection <span class="citation">[cite: 156]</span></h3>
+                <ul style="margin-left: 20px; font-size: 18px;">
+                    <li>All ICs to inspect all areas: toilets (no puddles), BM store (neat), storage areas (no flooding) <span class="citation">[cite: 157]</span>.</li>
+                    <li>Restock and prepare equipment for the weekend <span class="citation">[cite: 158]</span>.</li>
+                    <li>Fold cloths and restock the Atrium riser <span class="citation">[cite: 159]</span>.</li>
+                </ul>
+                <p style="margin-top: 15px; font-style: italic; font-size: 16px;">Note: Folding cloths and stocking risers is a standard IC duty and should be distributed <span class="citation">[cite: 161]</span>.</p>
+            </div>
+            <div class="card yellow-accent">
+                <h3 style="color: #FBC02D;">Debriefing Prompts <span class="citation">[cite: 166]</span></h3>
+                <p style="margin-bottom: 10px;">Thank volunteers and make them feel appreciated <span class="citation">[cite: 163]</span>.</p>
+                <ul class="custom-list">
+                    <li>What went well tonight? <span class="citation">[cite: 166]</span></li>
+                    <li>What can we do better next time? <span class="citation">[cite: 166]</span></li>
+                    <li>Who did you notice serving faithfully — anyone to honour or follow up with? <span class="citation">[cite: 166]</span></li>
+                    <li>Any equipment or operational issues to flag to the FM Lead? <span class="citation">[cite: 166]</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
